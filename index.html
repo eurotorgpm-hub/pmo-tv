@@ -20,6 +20,11 @@
 .list{inset:62px 0 0}
 .clip small{color:#8ce4ff}
 @media(max-width:900px){.list{position:relative;inset:auto}.head{flex-wrap:wrap}#count{font-size:15px}}
+
+.jump{display:flex;align-items:center;justify-content:space-between;padding:4px 14px 8px;color:#c3d6ed;font-size:14px}
+#jump{font:inherit;background:#253956;color:#fff;border:1px solid #415b80;padding:5px 12px;border-radius:8px;cursor:pointer}
+@media(min-width:901px){.list{top:105px}}
+.item .pic:before{content:attr(data-number);position:absolute;left:2px;bottom:2px;padding:2px 6px;background:#051226dc;color:white;z-index:1;font-size:12px;border-radius:5px}
 </style>
 <header><div class="logo"><span class="flake">❄</span>ПМО <b>ТВ</b></div><div class="row"><span id="date" class="muted"></span><time></time></div></header>
 <noscript>Для просмотра включите JavaScript в браузере.</noscript><main><section>
@@ -28,7 +33,7 @@
 <div class="row info"><div aria-live="polite"><div class="label">СЕЙЧАС В ПРОГРАММЕ</div><h2></h2><div class="muted" id="meta"></div></div>
 <div class="controls"><button id="prev" title="Предыдущий выпуск"><svg viewBox="0 0 24 24"><path d="M5 5h2v14H5zM19 5v14L8 12z"/></svg></button><button id="next" title="Следующий выпуск"><svg viewBox="0 0 24 24"><path d="M17 5h2v14h-2zM5 5v14l11-7z"/></svg></button></div></div>
 </section>
-<aside><div class="row head"><span id="count">Программа · 23</span><button id="music" aria-pressed="false">♫ Только клипы</button> <button id="loop" aria-pressed="true" title="Повторять плейлист"><svg viewBox="0 0 24 24" fill="none" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M16 3l4 4-4 4M20 7H7q-4 0-4 5m5 9-4-4 4-4m-4 4h13q4 0 4-5"/></svg></button></div><div class="list"></div></aside></main>
+<aside><div class="row head"><span id="count">Программа · 100</span><button id="music" aria-pressed="false">♫ Только клипы</button> <button id="loop" aria-pressed="true" title="Повторять плейлист"><svg viewBox="0 0 24 24" fill="none" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M16 3l4 4-4 4M20 7H7q-4 0-4 5m5 9-4-4 4-4m-4 4h13q4 0 4-5"/></svg></button></div><label class="jump">К роликам <select id="jump" aria-label="Перейти к роликам"></select></label><div class="list"></div></aside></main>
 <footer><span>❄　Новогодний архив · 2001–2017</span><span>Видео с YouTube</span></footer>
 <script>
 const $=s=>document.querySelector(s), shows=[
@@ -45,16 +50,46 @@ const $=s=>document.querySelector(s), shows=[
   "Клип"
  ],
  [
+  "VWGBOGcrj4s",
+  "Нюша — Это Новый год",
+  2012,
+  "Клип"
+ ],
+ [
+  "BFNqBHUSzus",
+  "Глюкоза — Снег идёт",
+  2010,
+  "Клип"
+ ],
+ [
+  "PM0zHwWZ-u8",
+  "Мэрайя Кэри и Джимми Фэллон — All I Want for Christmas Is You",
+  2013,
+  "Клип"
+ ],
+ [
   "7PKj-7WDErU",
   "Ералаш № 228. С Новым годом!",
   2015,
   "Киножурнал"
  ],
  [
-  "nn2h3_aH3vo",
-  "Кот Саймона и ёлка",
-  2010,
-  "Мультфильм"
+  "9hIvYqPz8RQ",
+  "23:45 и 5ivesta Family — Новый год",
+  2012,
+  "Клип"
+ ],
+ [
+  "6msznK9DvOQ",
+  "Верка Сердючка — D&G",
+  2011,
+  "Клип"
+ ],
+ [
+  "Jc6ZER28SNo",
+  "Моральный кодекс и друзья — Москва новогодняя",
+  2013,
+  "Клип"
  ],
  [
   "j70SqoTPO7E",
@@ -69,10 +104,148 @@ const $=s=>document.querySelector(s), shows=[
   "Клип"
  ],
  [
+  "XqWig2WARb0",
+  "Медведь и заяц",
+  2013,
+  "Реклама"
+ ],
+ [
+  "uRzhd3eUyO8",
+  "Jingle Bells в исполнении животных",
+  2010,
+  "Клип"
+ ],
+ [
+  "km6wwIofA90",
+  "Оля Полякова — С Новым годом!",
+  2015,
+  "Клип"
+ ],
+ [
+  "TAl6OsIMvac",
+  "ВИА Гра и Сергей Лазарев — Звенит январская вьюга",
+  2011,
+  "Клип"
+ ],
+ [
+  "nn2h3_aH3vo",
+  "Кот Саймона и ёлка",
+  2010,
+  "Мультфильм"
+ ],
+ [
+  "H86BLFQ9WRY",
+  "Натали — Новогодняя",
+  2014,
+  "Клип"
+ ],
+ [
+  "yOLjzDuJFSk",
+  "Ky Baldwin — Jingle Bells",
+  2015,
+  "Клип"
+ ],
+ [
+  "RetH0VzJNKw",
+  "Enjoykin — Новый год",
+  2017,
+  "Клип"
+ ],
+ [
+  "sr6lr_VRsEo",
+  "Боксёр Бастер и батут",
+  2016,
+  "Реклама"
+ ],
+ [
+  "4VBkrtqXnKM",
+  "A’Studio — Ты",
+  2017,
+  "Клип"
+ ],
+ [
+  "1ruQOsFPk5c",
+  "MMDance — Новогодняя",
+  2012,
+  "Клип"
+ ],
+ [
+  "eeFTrfNeILI",
+  "Lindsey Stirling — Celtic Carol",
+  2012,
+  "Клип"
+ ],
+ [
   "ygumXY1ocHc",
   "Ералаш № 258. В лесу родилась ёлочка",
   2015,
   "Киножурнал"
+ ],
+ [
+  "KpK8sKIlCco",
+  "Филипп Киркоров — Новый год",
+  2012,
+  "Клип"
+ ],
+ [
+  "UsnCOAVgeco",
+  "Сергей Лазарев — Представь себе",
+  2010,
+  "Клип"
+ ],
+ [
+  "at68PMbgyhw",
+  "Rhett & Link — Christmas Sweatz",
+  2012,
+  "Клип"
+ ],
+ [
+  "Gz3LsrBgoHg",
+  "Сбербанк. Девочка и бусы",
+  2015,
+  "Реклама"
+ ],
+ [
+  "iwMJelF3aaw",
+  "Ани Лорак — Новогодняя",
+  2017,
+  "Клип"
+ ],
+ [
+  "d0bbTw81pgQ",
+  "M&M’s. Новогодняя встреча",
+  2011,
+  "Реклама"
+ ],
+ [
+  "Pnv48e0AVes",
+  "Банд’Эрос — Ч/Б",
+  2017,
+  "Клип"
+ ],
+ [
+  "wX0S4XjdIyA",
+  "Смешарики — Куда уходит старый год",
+  2013,
+  "Клип"
+ ],
+ [
+  "S_M52ZJ5ksc",
+  "Голос. Дети — С Новым годом!",
+  2016,
+  "Клип"
+ ],
+ [
+  "NidQjraMCSQ",
+  "Дядя Жора и Бигуди Шоу — С Новым годом!",
+  2015,
+  "Клип"
+ ],
+ [
+  "KaI8kqdcfp0",
+  "Taylor Davis — Silent Night",
+  2014,
+  "Клип"
  ],
  [
   "TN4BiZXphds",
@@ -81,10 +254,58 @@ const $=s=>document.querySelector(s), shows=[
   "Мультфильм"
  ],
  [
-  "d0bbTw81pgQ",
-  "M&M’s. Новогодняя встреча",
-  2011,
+  "driZWZ7ajXc",
+  "Hi-Fi — Седьмой лепесток",
+  2006,
+  "Клип"
+ ],
+ [
+  "_U7fEtoGBJQ",
+  "Loboda — 40 градусов",
+  2013,
+  "Клип"
+ ],
+ [
+  "1ux5ihB1uTk",
+  "Нюша — Целуй",
+  2017,
+  "Клип"
+ ],
+ [
+  "vb6gbQ978jI",
+  "МТС. Нагиев и Дед Мороз",
+  2016,
   "Реклама"
+ ],
+ [
+  "VBqVkcfb7JM",
+  "Ёлка и Coca-Cola — Праздник к нам приходит",
+  2015,
+  "Клип"
+ ],
+ [
+  "a3Hrn2_LxDs",
+  "Postmodern Jukebox — Last Christmas",
+  2016,
+  "Клип"
+ ],
+ [
+  "Z5LoaWhIi68",
+  "Регина Ромманова — Песня Снегурочки",
+  2015,
+  "Клип"
+ ],
+ [
+  "-PiNQO6q5jM",
+  "БиС, Чумаков и Воробьёв — Превед, медвед",
+  2010,
+  "Клип"
+ ],
+ [
+  "kn1OKmUAfxg",
+  "Елена Ваенга — Желаю",
+  2013,
+  "Клип"
  ],
  [
   "CR3rfAt7dDg",
@@ -99,9 +320,105 @@ const $=s=>document.querySelector(s), shows=[
   "Реклама"
  ],
  [
-  "wX0S4XjdIyA",
-  "Смешарики — Куда уходит старый год",
+  "c9N5oCqwVy4",
+  "Анастасия Стоцкая и Дима Билан — Голубой огонёк",
+  2016,
+  "Клип"
+ ],
+ [
+  "Na7VFFnqWVI",
+  "Lindsey Stirling — Angels We Have Heard on High",
+  2017,
+  "Клип"
+ ],
+ [
+  "7aRqTA2OAf0",
+  "Новый год у ворот",
+  2017,
+  "Клип"
+ ],
+ [
+  "d5zyKf2UlNw",
+  "Первый канал. Белки и бокалы",
+  2017,
+  "Заставка"
+ ],
+ [
+  "j1ys-DCNBpk",
+  "Фабрика — Новогодняя ночь",
+  2009,
+  "Клип"
+ ],
+ [
+  "v_u1STppllY",
+  "Балаган Лимитед — В лесу родилась ёлочка",
+  2017,
+  "Клип"
+ ],
+ [
+  "0-G8y9eNQnQ",
+  "Postmodern Jukebox — Joy to the World",
+  2014,
+  "Клип"
+ ],
+ [
+  "caZgsEmbS7M",
+  "Проверяем советы Деда Мороза",
+  2016,
+  "Эксперименты"
+ ],
+ [
+  "EEOaDKS3LgU",
+  "Алексей Воробьёв и Вика Дайнеко — В последний раз",
+  2012,
+  "Клип"
+ ],
+ [
+  "W-BcJmtCQ4M",
+  "Григорий Лепс и друзья — Новогодняя",
+  2016,
+  "Клип"
+ ],
+ [
+  "OHY3bydTeZo",
+  "Новый год — ёлка, шарики, хлопушки",
   2013,
+  "Клип"
+ ],
+ [
+  "flf0xEk_uQI",
+  "Рождественское попурри на гитаре",
+  2010,
+  "Клип"
+ ],
+ [
+  "2kJXN3MMuoM",
+  "Детский мир. Новогодние игрушки",
+  2014,
+  "Реклама"
+ ],
+ [
+  "LukqnxFjfxU",
+  "Ленинград — Начинаем отмечать!",
+  2016,
+  "Клип"
+ ],
+ [
+  "Vmzz516cAnw",
+  "Leo Moracchioli — Last Christmas",
+  2016,
+  "Клип"
+ ],
+ [
+  "ggv4sXkyVRQ",
+  "Бьянка — Новогодний огонёк",
+  2013,
+  "Клип"
+ ],
+ [
+  "ugWi0lndo2Q",
+  "Новогодний хоровод",
+  2016,
   "Клип"
  ],
  [
@@ -111,10 +428,40 @@ const $=s=>document.querySelector(s), shows=[
   "Короткометражка"
  ],
  [
-  "caZgsEmbS7M",
-  "Проверяем советы Деда Мороза",
+  "s4E-qMbQ7vY",
+  "Алла Пугачёва — Вдвоём",
   2016,
-  "Эксперименты"
+  "Клип"
+ ],
+ [
+  "WFAsmpMMsYQ",
+  "Postmodern Jukebox — The Christmas Song",
+  2014,
+  "Клип"
+ ],
+ [
+  "26j5rBe79mY",
+  "Stary Olsa — Калядны фэст",
+  2015,
+  "Клип"
+ ],
+ [
+  "srVyVypbK0g",
+  "Леся Ярославская и SOBOL — Наш Новый год",
+  2017,
+  "Клип"
+ ],
+ [
+  "iccscUFY860",
+  "Пингвин Монти",
+  2014,
+  "Реклама"
+ ],
+ [
+  "O0mouXxcgME",
+  "Первый канал. Медведь",
+  2013,
+  "Заставка"
  ],
  [
   "vPS4AGkIVmw",
@@ -123,10 +470,16 @@ const $=s=>document.querySelector(s), shows=[
   "Пародия"
  ],
  [
-  "1byQn6O1ZXI",
-  "МТС. Тариф «Новогодний»",
-  2005,
-  "Реклама"
+  "oTIbjFwdQSM",
+  "София Ротару и Валерий Меладзе — Небеса",
+  2015,
+  "Клип"
+ ],
+ [
+  "LmoA3MjymKs",
+  "Rhett & Link — Christmas Face",
+  2013,
+  "Клип"
  ],
  [
   "xwMT8sHQoFA",
@@ -135,15 +488,111 @@ const $=s=>document.querySelector(s), shows=[
   "Мультфильм"
  ],
  [
-  "j1ys-DCNBpk",
-  "Фабрика — Новогодняя ночь",
-  2009,
+  "pHpaCq7xIQM",
+  "Виктория Джастис и Макс Шнайдер — Holiday Medley",
+  2012,
   "Клип"
  ],
  [
-  "LukqnxFjfxU",
-  "Ленинград — Начинаем отмечать!",
+  "R1c4sKc1FS8",
+  "Григорий Лепс — Новогодняя",
+  2012,
+  "Клип"
+ ],
+ [
+  "CvotXtBCxyY",
+  "Бубенцы — Jingle Bells по-русски",
+  2010,
+  "Клип"
+ ],
+ [
+  "ZZEMvVcf5-Q",
+  "Тина Кароль — Щедрик",
   2016,
+  "Клип"
+ ],
+ [
+  "1byQn6O1ZXI",
+  "МТС. Тариф «Новогодний»",
+  2005,
+  "Реклама"
+ ],
+ [
+  "yuhrOkaV8O4",
+  "Disney Junior — Magical Holidays",
+  2014,
+  "Клип"
+ ],
+ [
+  "jzsSpsJimPw",
+  "Carol of the Bells — Метал-версия",
+  2014,
+  "Клип"
+ ],
+ [
+  "_cAk6Nbp0vw",
+  "Алла Пугачёва — Копеечка",
+  2016,
+  "Клип"
+ ],
+ [
+  "vtlZXmuh9M4",
+  "Peter Hollens — December Song",
+  2016,
+  "Клип"
+ ],
+ [
+  "9GYbnREDGTo",
+  "Смешарики. Плюс снег, минус ёлка",
+  2011,
+  "Мультфильм"
+ ],
+ [
+  "ii4a4x23eUI",
+  "Jarrod Radnich — Czech Drumming Carol",
+  2011,
+  "Клип"
+ ],
+ [
+  "vMWlnHHh-xU",
+  "Katy Perry — Every Day Is a Holiday",
+  2015,
+  "Клип"
+ ],
+ [
+  "airxpqu-dCk",
+  "Иван Дорн — Новый год с Coca-Cola",
+  2013,
+  "Клип"
+ ],
+ [
+  "TaCKqd_weBA",
+  "Братья Меладзе — Новогодняя ночь",
+  2010,
+  "Клип"
+ ],
+ [
+  "kuRn2S7iPNU",
+  "Мог и рождественский переполох",
+  2015,
+  "Реклама"
+ ],
+ [
+  "nVqxCh9Irgg",
+  "Россия 1. Новогодние часы",
+  2016,
+  "Заставка"
+ ],
+ [
+  "pRhjWdr-LAA",
+  "Аллилуйя — Хор молчащих монахов",
+  2012,
+  "Клип"
+ ],
+ [
+  "jDdSQlCbJ90",
+  "SNL — I Wish It Was Christmas Today",
+  2017,
   "Клип"
  ],
  [
@@ -153,21 +602,39 @@ const $=s=>document.querySelector(s), shows=[
   "Реклама"
  ],
  [
-  "9GYbnREDGTo",
-  "Смешарики. Плюс снег, минус ёлка",
+  "dNOFc9_RWPY",
+  "Смешарики — Новогодняя колыбельная",
+  2013,
+  "Клип"
+ ],
+ [
+  "s9X4zhzHdvQ",
+  "Рождественское соло на рояле",
   2011,
-  "Мультфильм"
+  "Клип"
  ],
  [
-  "iccscUFY860",
-  "Пингвин Монти",
-  2014,
-  "Реклама"
+  "d3eJpcRe5WA",
+  "Браво — Новогодний акустический концерт",
+  2016,
+  "Клип"
  ],
  [
-  "yuhrOkaV8O4",
-  "Disney Junior — Magical Holidays",
-  2014,
+  "3AQami5DkQc",
+  "Краски — В нашем городе снег",
+  2013,
+  "Клип"
+ ],
+ [
+  "t12V_MxGwmk",
+  "Витас — Три белых коня",
+  2012,
+  "Клип"
+ ],
+ [
+  "Ew1blt9SUj0",
+  "Лазарев, Меладзе, Билан и Лепс — С Новым годом!",
+  2016,
   "Клип"
  ]
 ]
@@ -178,12 +645,23 @@ const list=$('.list'),hero=$('.hero'),note=$('#notice')
 const items=shows.map(([id,title,year,type],i)=>{
 let b=document.createElement('button')
 b.className=type==='Реклама'?'item ad':type==='Клип'?'item clip':'item'
-b.innerHTML='<span class="pic">❄<img alt="" src="https://i.ytimg.com/vi/'+id+'/mqdefault.jpg" onerror="this.remove()"></span><span>'+title+'<small>'+year+' · '+type+'</small></span>'
+b.innerHTML='<span class="pic">❄<img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+id+'/mqdefault.jpg" onerror="this.remove()"></span><span>'+title+'<small>'+year+' · '+type+'</small></span>'
 b.onclick=()=>{select(i);if(matchMedia('(max-width:900px)').matches)document.querySelector('.screen').scrollIntoView({block:'nearest'})};list.append(b);return b
 })
 let musicOnly=false
 const clips=shows.map((s,i)=>s[3]==='Клип'?i:-1).filter(i=>i>=0)
 function lineup(){return musicOnly?clips:shows.map((s,i)=>i)}
+const jump=$('#jump')
+function groupList(){
+ const order=lineup()
+ jump.replaceChildren()
+ order.forEach((v,i)=>{
+  items[v].querySelector('.pic').dataset.number=i+1
+  if(i%10===0)jump.add(new Option((i+1)+'–'+Math.min(i+10,order.length),i))
+ })
+}
+groupList()
+jump.onchange=()=>{list.scrollTop=items[lineup()[+jump.value]].offsetTop-9}
 function step(direction,auto=false){
 const order=lineup(),i=order.indexOf(current)+direction
 if(auto&&!loop&&i===order.length)return
@@ -194,7 +672,7 @@ musicOnly=!musicOnly
 $('#music').setAttribute('aria-pressed',musicOnly)
 $('#count').textContent=musicOnly?'Клипы · '+clips.length:'Программа · '+shows.length
 items.forEach((b,i)=>b.hidden=musicOnly&&!clips.includes(i))
-const pos=lineup().includes(current)?current:lineup()[0]
+groupList();const pos=lineup().includes(current)?current:lineup()[0]
 const offset=ready&&pos===current?player.getCurrentTime():0
 select(pos,false)
 if(ready){
@@ -210,7 +688,7 @@ clearTimeout(resumeTimer);clearTimeout(skipTimer);current=(i+shows.length)%shows
 let [id,title,year,type]=shows[current]
 $('h2').textContent=title;$('#meta').textContent=year+' · '+type+'　 /　'+(lineup().indexOf(current)+1)+' из '+lineup().length
 items.forEach((b,j)=>{b.classList.toggle('on',j===current);b.setAttribute('aria-current',j===current?'true':'false')})
-let b=items[current]
+jump.value=10*Math.floor(lineup().indexOf(current)/10);let b=items[current]
 if(list.scrollHeight>list.clientHeight)list.scrollTop=b.offsetTop-9
 $('.label').textContent=type==='Реклама'?'РЕКЛАМНАЯ ПАУЗА':'СЕЙЧАС В ПРОГРАММЕ'
 $('.label').classList.toggle('adlabel',type==='Реклама')
